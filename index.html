@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnology Solutions - Acessórios para Telemóveis</title>
+
+    <style>
+        /* ===== ESTILO GERAL ===== */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #0b78f6;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 0.3rem 0 0;
+            font-size: 1rem;
+        }
+
+        /* ===== ÍCONE DE CARRINHO ===== */
+        #cart-icon {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background-color: white;
+            color: #0b78f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        #cart-count {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background-color: red;
+            color: white;
+            font-size: 12px;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* ===== JANELA DO CARRINHO ===== */
+        #cart {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 320px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            display: none;
+            z-index: 2000;
+        }
+
+        #cart h3 {
+            margin-top: 0;
+            text-align: center;
+            color: #0b78f6;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        #cart-total {
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        #clear-cart {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        #clear-cart:hover {
+            background-color: #c82333;
+        }
+
+        /* ===== SEÇÃO DE PRODUTOS ===== */
+        #produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #0b78f6;
+            margin: 0.8rem 0 0.3rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #111;
+            margin-top: 0.5rem;
+        }
+
+        .card button {
+            background-color: #0b78f6;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: background-color 0.3s;
+        }
+
+        .card button:hover {
+            background-color: #095fc4;
+        }
+
+        /* ===== SOBRE ===== */
+        #sobre {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        #sobre h2 {
+            color: #0b78f6;
+        }
+
+        /* ===== CONTACTOS ===== */
+        #contacto {
+            background-color: #0b78f6;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        #contacto a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            background-color: #022e66;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== BOTÃO FIXO DE WHATSAPP ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1da955;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Tecnology Solutions</h1>
+        <p>Os melhores acessórios para o seu telemóvel</p>
+        <div id="cart-icon">🛒</div>
+        <div id="cart-count">0</div>
+    </header>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+        <article class="card">
+            <img src="imagens/capa.jpg" alt="Capa de Silicone para Telemóvel">
+            <h3>Capa Silicone iPhone/Android</h3>
+            <p>Proteção anti-choque e toque suave. Diversas cores disponíveis.</p>
+            <div class="price" data-price="450">MT 450</div>
+            <button>Encomendar</button>
+        </article>
+
+        <article class="card">
+            <img src="imagens/carregador.jpg" alt="Carregador rápido 30W">
+            <h3>Carregador Rápido 30W</h3>
+            <p>Compatível com USB-C e Lightning. Carregamento seguro e rápido.</p>
+            <div class="price" data-price="950">MT 950</div>
+            <button>Encomendar</button>
+        </article>
+
+        <article class="card">
+            <img src="imagens/auscultadores.jpg" alt="Auscultadores Bluetooth">
+            <h3>Auscultadores Bluetooth</h3>
+            <p>Som nítido e bateria de longa duração. Ideal para música e chamadas.</p>
+            <div class="price" data-price="1200">MT 1,200</div>
+            <button>Encomendar</button>
+        </article>
+
+        <article class="card">
+            <img src="imagens/suporte.jpg" alt="Suporte de Telemóvel para Carro">
+            <h3>Suporte para Telemóvel</h3>
+            <p>Design ajustável, firme e seguro para condução confortável.</p>
+            <div class="price" data-price="700">MT 700</div>
+            <button>Encomendar</button>
+        </article>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p>
+            A <strong>Tecnology Solutions</strong> nasceu com o objetivo de facilitar o acesso a acessórios tecnológicos
+            de qualidade em Moçambique.
+            Oferecemos produtos modernos, entrega rápida e atendimento personalizado para clientes em todo o país.
+        </p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Contacte-nos</h2>
+        <p>📞 WhatsApp: <a href="https://wa.me/258850636839" target="_blank">+258 85 063 6839</a></p>
+        <p>✉️ E-mail: <a href="mailto:edsonchivone@gmail.com">edsonchivone@gmail.com</a></p>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        &copy; 2025 Tecnology Solutions. Todos os direitos reservados.
+    </footer>
+
+    <!-- BOTÃO FIXO WHATSAPP -->
+    <a href="https://wa.me/258850636839" class="whatsapp-btn" target="_blank">💬</a>
+
+    <!-- CARRINHO -->
+    <div id="cart">
+        <h3>🛒 Carrinho</h3>
+        <div id="cart-items"></div>
+        <div id="cart-total">Total: MT 0</div>
+        <button id="clear-cart">Limpar Carrinho</button>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.card button');
+        const cartIcon = document.getElementById('cart-icon');
+        const cart = document.getElementById('cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const clearCart = document.getElementById('clear-cart');
+        const cartCount = document.getElementById('cart-count');
+
+        let cartData = [];
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.card');
+                const name = card.querySelector('h3').innerText;
+                const price = parseInt(card.querySelector('.price').getAttribute('data-price'));
+
+                cartData.push({ name, price });
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            cartData.forEach(item => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.innerHTML = `<span>${item.name}</span> <span>MT ${item.price}</span>`;
+                cartItems.appendChild(div);
+            });
+            cartTotal.innerText = `Total: MT ${total}`;
+            cartCount.innerText = cartData.length;
+        }
+
+        cartIcon.addEventListener('click', () => {
+            cart.style.display = cart.style.display === 'block' ? 'none' : 'block';
+        });
+
+        clearCart.addEventListener('click', () => {
+            cartData = [];
+            updateCart();
+        });
+    </script>
+
+</body>
+
+</html>
